@@ -8,3 +8,11 @@ Data that feeds the **Competitors** tab of Sultan Engine (https://sultan-engine.
 - `scripts/update_snapshot.py`: merges a fresh Ad Library pull into `ads.json` and keeps one reading per day.
 
 Updated every Sunday by a scheduled Claude task.
+
+## Ad pictures and text
+
+The Ad Library API gives no pictures, so `scripts/extract_ads.js` reads them from each brand's public Ad Library page
+in a browser (most-seen ads first, up to 40 per brand): picture, format, text, button, landing site, start date.
+It then opens Sultan Engine with the results in the address; the dashboard, signed in as the owner, saves them and
+keeps a copy of every picture (Facebook picture links expire within days). A weekly Claude task runs it in the
+owner's browser for every page in `pages.json`.
