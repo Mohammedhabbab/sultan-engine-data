@@ -16,3 +16,10 @@ in a browser (most-seen ads first, up to 40 per brand): picture, format, text, b
 It then opens Sultan Engine with the results in the address; the dashboard, signed in as the owner, saves them and
 keeps a copy of every picture (Facebook picture links expire within days). A weekly Claude task runs it in the
 owner's browser for every page in `pages.json`.
+
+## WebEngage snapshot
+
+A daily Claude task reads WebEngage (users, reach, daily channel and event numbers, campaigns, journeys) and runs
+`scripts/build_webengage.py RAW_DIR`, which writes `webengage.enc.json`. The file is encrypted with the dashboard's
+public key (`keys/webengage_public.pem`, from https://sultan-engine.netlify.app/api/we-key); only the dashboard's
+server holds the private key, so the numbers in this public repository cannot be read by anyone else.
